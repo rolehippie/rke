@@ -87,7 +87,7 @@
     - rke
 
 - name: Check kube config
-  when: rke_copy_kubeconfig | default(false)
+  when: rke_copy_kubeconfig | default(false) is truthy
   register: rke_config_check
   until: rke_config_check.stat.exists
   retries: 10
@@ -106,21 +106,23 @@
     - rke
 
 - name: Extract kube config
-  when: rke_config_slurp.content | default(false)
+  when: rke_config_slurp.content | default(false) is truthy
   ansible.builtin.set_fact:
     rke_config_content: "{{ rke_config_slurp.content | b64decode | from_yaml }}"
   tags:
     - rke
 
 - name: Update kube config
-  when: rke_config_slurp.content | default(false) and rke_external_domain | default(false)
+  when:
+    - rke_config_slurp.content | default(false) is truthy
+    - rke_external_domain | default(false) is truthy
   ansible.builtin.set_fact:
     rke_config_content: "{{ rke_config_content | combine({ 'clusters': [ { 'name': rke_cluster_name, 'cluster': { 'certificate-authority-data': rke_config_content['clusters'][0]['cluster']['certificate-authority-data'], 'server': rke_external_domain } } ] }, recursive=true) }}"
   tags:
     - rke
 
 - name: Create kube directory
-  when: rke_config_slurp.content | default(false)
+  when: rke_config_slurp.content | default(false) is truthy
   loop: "{{ rke_copy_kubeconfig | sort }}"
   delegate_to: "{{ item }}"
   ansible.builtin.file:
@@ -133,7 +135,7 @@
     - rke
 
 - name: Copy kube config
-  when: rke_config_slurp.content | default(false)
+  when: rke_config_slurp.content | default(false) is truthy
   loop: "{{ rke_copy_kubeconfig | sort }}"
   delegate_to: "{{ item }}"
   ansible.builtin.copy:
