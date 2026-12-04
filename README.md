@@ -19,6 +19,7 @@ Building and improving this Ansible role have been sponsored by my current and p
 - [Default Variables](#default-variables)
   - [rke_addon_default](#rke_addon_default)
   - [rke_addon_extra](#rke_addon_extra)
+  - [rke_arch](#rke_arch)
   - [rke_auth_mode](#rke_auth_mode)
   - [rke_auth_sans](#rke_auth_sans)
   - [rke_auth_strategy](#rke_auth_strategy)
@@ -138,6 +139,16 @@ rke_addon_extra:
     state: absent
 ```
 
+### rke_arch
+
+Target system architecture of the binary
+
+#### Default value
+
+```YAML
+rke_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64', 'armv5tel': 'arm', 'armv6l': 'arm', 'armv7l': 'arm'}.get(ansible_facts['architecture'], 'amd64') }}"
+```
+
 ### rke_auth_mode
 
 Authorization mode
@@ -213,7 +224,7 @@ URL to download the release binary
 #### Default value
 
 ```YAML
-rke_binary_download: https://github.com/rancher/rke/releases/download/v{{ rke_binary_version }}/rke_linux-amd64
+rke_binary_download: https://github.com/rancher/rke/releases/download/v{{ rke_binary_version }}/rke_linux-{{ rke_arch }}
 ```
 
 ### rke_binary_version

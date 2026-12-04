@@ -2,8 +2,11 @@
 # @var rke_binary_version:description: Version of the RKE release to use
 rke_binary_version: 1.4.8
 
+# @var rke_arch:description: Target system architecture of the binary
+rke_arch: "{{ {'x86_64': 'amd64', 'aarch64': 'arm64', 'arm64': 'arm64', 'armv5tel': 'arm', 'armv6l': 'arm', 'armv7l': 'arm'}.get(ansible_facts['architecture'], 'amd64') }}"
+
 # @var rke_binary_download:description: URL to download the release binary
-rke_binary_download: https://github.com/rancher/rke/releases/download/v{{ rke_binary_version }}/rke_linux-amd64
+rke_binary_download: https://github.com/rancher/rke/releases/download/v{{ rke_binary_version }}/rke_linux-{{ rke_arch }}
 
 # @var rke_kubernetes_version:description: Kubernetes version to install
 rke_kubernetes_version: "1.26"
