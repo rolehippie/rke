@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+#MISE description="Update rke_kubernetes_support from the RKE release notes"
+#MISE depends=[]
+
+"""Collect supported Kubernetes versions from all RKE releases.
+
+Parses the "RKE Kubernetes versions" list of every release on GitHub and keeps
+the newest rancher build for each Kubernetes minor version. Existing entries
+are only replaced by newer builds, so older minors are never dropped. The
+newest minor also becomes the default for rke_kubernetes_version.
+"""
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DEFAULTS = Path(__file__).resolve().parents[2] / "defaults" / "main.yml"
+VERSION = re.compile(r"v(\d+)\.(\d+)\.(\d+)-rancher(\d+)-(\d+)")
+CURRENT = re.compile(r'^(rke_kubernetes_version:\s*)["\']?[\d.]+["\']?[ \t]*$', re.MULTILINE)
+BLOCK = re.compile(r"^rke_kubernetes_support:\n(?:[ ]+.*\n)+", re.MULTILINE)
+
+
+def releases():
+    out = subprocess.run(
+        ["gh", "api", "--paginate", "--slurp", "repos/rancher/rke/releases?per_page=100"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    for page in json.loads(out):
+        yield from page
+
+
+def key(version):
+    return tuple(int(i) for i in VERSION.fullmatch(version).groups())
+
+
+def main():
+    block = BLOCK.search(DEFAULTS.read_text())
+    if not block:
+        sys.exit("rke_kubernetes_support block not found in defaults/main.yml")
+
+    support = {}
+    for line in block.group(0).splitlines()[1:]:
+        minor, version = (i.strip().strip("\"'") for i in line.split(":", 1))
+        support[minor] = version
+
+    for release in releases():
+        if release.get("draft") or release.get("prerelease"):
+            continue
+
+        # Only look at the version list, ignore versions mentioned in notes.
+        section = re.split(r"(?im)^#+\s*RKE Kubernetes versions\s*$", release.get("body") or "")
+        if len(section) < 2:
+            continue
+
+        for line in section[1].splitlines():
+            if line.startswith("#"):
+                break
+
+            match = VERSION.search(line) if line.lstrip().startswith("-") else None
+
+            if not match:
+                continue
+
+            version = match.group(0)
+            minor = f"{match.group(1)}.{match.group(2)}"
+
+            if minor not in support or key(version) > key(support[minor]):
+                support[minor] = version
+
+    lines = ["rke_kubernetes_support:"]
+    for minor in sorted(support, key=lambda m: tuple(int(i) for i in m.split("."))):
+        lines.append(f'  "{minor}": {support[minor]}')
+
+    text = DEFAULTS.read_text()
+    text = text[: block.start()] + "\n".join(lines) + "\n" + text[block.end() :]
+
+    # Default to the newest detected Kubernetes minor version.
+    latest = max(support, key=lambda m: tuple(int(i) for i in m.split(".")))
+    text, count = CURRENT.subn(lambda m: f'{m.group(1)}"{latest}"', text)
+    if count != 1:
+        sys.exit("rke_kubernetes_version not found in defaults/main.yml")
+
+    DEFAULTS.write_text(text)
+
+
+if __name__ == "__main__":
+    main()
