@@ -234,7 +234,7 @@ Version of the RKE release to use
 #### Default value
 
 ```YAML
-rke_binary_version: 1.4.8
+rke_binary_version: 1.8.14
 ```
 
 ### rke_cluster_name
@@ -449,9 +449,15 @@ rke_kubernetes_support:
   '1.21': v1.21.14-rancher1-1
   '1.22': v1.22.17-rancher1-2
   '1.23': v1.23.16-rancher2-3
-  '1.24': v1.24.16-rancher1-1
-  '1.25': v1.25.12-rancher1-1
-  '1.26': v1.26.7-rancher1-1
+  '1.24': v1.24.17-rancher1-1
+  '1.25': v1.25.16-rancher2-3
+  '1.26': v1.26.15-rancher1-1
+  '1.27': v1.27.16-rancher1-1
+  '1.28': v1.28.15-rancher1-1
+  '1.29': v1.29.15-rancher1-1
+  '1.30': v1.30.14-rancher1-1
+  '1.31': v1.31.14-rancher1-1
+  '1.32': v1.32.13-rancher1-3
 ```
 
 ### rke_kubernetes_version
@@ -461,7 +467,7 @@ Kubernetes version to install
 #### Default value
 
 ```YAML
-rke_kubernetes_version: '1.26'
+rke_kubernetes_version: '1.32'
 ```
 
 ### rke_monitoring_config
@@ -502,7 +508,7 @@ Network plugin
 #### Default value
 
 ```YAML
-rke_network_plugin: weave
+rke_network_plugin: flannel
 ```
 
 ### rke_nodes_config
