@@ -1,5 +1,30 @@
 # Changelog
 
+## [2.4.0](https://github.com/rolehippie/rke/compare/v2.3.0...v2.4.0) (2026-12-07)
+
+* automated readme update [skip ci] ([27e971e](https://github.com/rolehippie/rke/commit/27e971ec422564058e3693bb0daeacdc93c5e51c))
+* automated release update [skip ci] ([f9bcb58](https://github.com/rolehippie/rke/commit/f9bcb58b0ad9fd834091143c2077af1e46d9c8c0))
+* automated release update [skip ci] ([6ee38e4](https://github.com/rolehippie/rke/commit/6ee38e4aef7b7122bcce32eb9a63e723518221be))
+* automated release update [skip ci] ([a556597](https://github.com/rolehippie/rke/commit/a5565978e710ee6e8a15e82afde5eb1024eee556))
+* automated release update [skip ci] ([bce0b31](https://github.com/rolehippie/rke/commit/bce0b31ff16f76754454e5d97f7072977ec8dbc9))
+* automated release update [skip ci] ([cb24ecd](https://github.com/rolehippie/rke/commit/cb24ecd0df9d544ef41b3826c64849c4b8b90e9a))
+* automated release update [skip ci] ([0a8b303](https://github.com/rolehippie/rke/commit/0a8b303380c5b47ca23fb35dd10e72908f59ec2f))
+* automated release update [skip ci] ([06ea8cc](https://github.com/rolehippie/rke/commit/06ea8ccffee3b8b160fce7708d3218640a8e6259))
+* automated release update [skip ci] ([f434745](https://github.com/rolehippie/rke/commit/f434745b6d121b7b2617a6dceac4b1bce0b5b73f))
+* automated release update [skip ci] ([2895016](https://github.com/rolehippie/rke/commit/28950166a7af5060a22c8df53a8bb6a5ebc25540))
+* automated release update [skip ci] ([0675a18](https://github.com/rolehippie/rke/commit/0675a18b0c36f62c5316b09d50cc5dc8933bcbb6))
+* automated release update [skip ci] ([2d42b1f](https://github.com/rolehippie/rke/commit/2d42b1fc3215be1027d940b24af06480138078fd))
+* automated release update [skip ci] ([076f30f](https://github.com/rolehippie/rke/commit/076f30fa069a93cc4f910350de4233358ad00a9a))
+
+### Features
+
+* add mise task to update supported Kubernetes versions ([3ceb405](https://github.com/rolehippie/rke/commit/3ceb4058f1273500f5ee056e54e311666d03a73f))
+* extend arch detection list to all available values ([e05713e](https://github.com/rolehippie/rke/commit/e05713e79b5f00f7d1ed85032616f2c75369638e))
+
+### Bugfixes
+
+* set pipefail for rke up and tighten task conditionals ([2208cd8](https://github.com/rolehippie/rke/commit/2208cd80dceb47e16dd25411dd1d8be92b5cd0d0))
+
 ## [2.3.0](https://github.com/rolehippie/rke/compare/v2.2.0...v2.3.0) (2026-09-07)
 
 ### Features
